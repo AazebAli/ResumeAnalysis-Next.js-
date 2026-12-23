@@ -1,17 +1,16 @@
 # Resume AI Analyzer & Job Matcher
 
-AI-powered resume analysis and job matching platform built with Next.js 15, Supabase, and Google Gemini.
+AI-powered resume analysis and job matching platform built with Next.js 16, Supabase, and Google Gemini.
 
 ## Features
 
 1. **Authentication & User Scope**
-   - Provider: Supabase Auth (Magic Link or GitHub)
-   - All resumes, job searches, and analysis reports are tied to user_id
+   - Email and password through Supabase Auth
+   - Demo mode that accepts any login when Supabase is not configured
 
 2. **Resume Management (Upload Screen)**
    - PDF drag-and-drop upload
-   - Storage: Supabase Storage bucket "resumes"
-   - Text extraction and storage in profiles table
+   - Text extraction on the server
 
 3. **Job Discovery (Find Jobs Screen)**
    - Search by keyword and location
@@ -25,7 +24,7 @@ AI-powered resume analysis and job matching platform built with Next.js 15, Supa
 
 ## Tech Stack
 
-- **Frontend**: Next.js 15, React 19, TypeScript, Tailwind CSS v4
+- **Frontend**: Next.js 16, React 19, TypeScript, Tailwind CSS v4
 - **Backend**: Next.js API Routes
 - **Database**: Supabase (PostgreSQL, Auth, Storage)
 - **AI**: Google Gemini API
@@ -69,19 +68,19 @@ AI-powered resume analysis and job matching platform built with Next.js 15, Supa
 ```
 src/
 ├── app/
-│   ├── api/          # API routes
-│   ├── upload/       # Resume upload page
-│   ├── find-jobs/    # Job search page
-│   ├── analysis/     # Resume analysis page
-│   ├── globals.css   # Global styles & design tokens
-│   ├── layout.tsx    # Root layout with Sidebar & Header
-│   └── page.tsx      # Home page
-├── components/
-│   ├── Header.tsx    # Global header component
-│   └── Sidebar.tsx   # Global sidebar component
+│   ├── api/                 # API routes
+│   ├── dashboard/
+│   │   ├── upload/          # Resume upload page
+│   │   ├── find-jobs/       # Job search page
+│   │   └── analysis/        # Resume analysis page
+│   ├── login/ and register/ # Sign-in pages
+│   ├── globals.css          # Global styles
+│   ├── layout.tsx           # Root layout
+│   └── page.tsx             # Home page
 └── lib/
-    ├── supabaseClient.ts  # Supabase client & helpers
-    └── gemini.ts          # Google Gemini AI helpers
+    ├── supabaseClient.ts    # Supabase client and helpers
+    ├── firecrawl.ts         # Job search
+    └── gemini.ts            # Google Gemini AI helpers
 ```
 
 ## Design System
@@ -100,19 +99,21 @@ The application uses a brutalist-minimalist aesthetic with the following design 
 - Font: Intel One Mono (monospace)
 - Sizes: 12px, 14px, 18px, 20px, 22px, 24px, 28px, 30px, 34px
 
-## Database Schema
+## Database Schema (planned)
+
+The app does not read or write these tables yet.
 
 ### Tables
 - `profiles` - User profiles with resume text
 - `resumes` - Resume file metadata
 - `job_matches` - Saved job matches with analysis
 
-## API Routes (To be implemented)
+## API Routes
 
 - `POST /api/upload` - Upload resume PDF
 - `POST /api/analyze` - Analyze resume against job description
 - `POST /api/jobs/search` - Search jobs via Firecrawl
-- `POST /api/match` - Save job match to database
+- `POST /api/auth/login` and `POST /api/auth/register` - Sign in and sign up
 
 ## License
 

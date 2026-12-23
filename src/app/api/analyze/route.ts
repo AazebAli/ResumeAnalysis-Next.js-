@@ -3,7 +3,7 @@ import { analyzeResumeForJob, rewriteResumeBullets } from '@/lib/gemini';
 
 export async function POST(request: NextRequest) {
   try {
-    const { resumeText, jobDescription, action } = await request.json();
+    const { resumeText, jobDescription, action, missingKeywords } = await request.json();
     
     if (!resumeText || !jobDescription) {
       return NextResponse.json(
@@ -13,7 +13,6 @@ export async function POST(request: NextRequest) {
     }
 
     if (action === 'rewrite') {
-      const { missingKeywords } = await request.json();
       const suggestions = await rewriteResumeBullets(
         resumeText,
         jobDescription,

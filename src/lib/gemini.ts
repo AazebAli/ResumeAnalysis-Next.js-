@@ -1,13 +1,5 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
-const apiKey = process.env.GOOGLE_GEMINI_API_KEY;
-
-if (!apiKey) {
-  throw new Error('Missing Google Gemini API key');
-}
-
-const genAI = new GoogleGenerativeAI(apiKey);
-
 export interface AnalysisResult {
   matchScore: number;
   missingKeywords: string[];
@@ -24,7 +16,13 @@ export interface RewriteSuggestion {
 // Use the latest available flash model
 const MODEL = 'gemini-2.5-flash';
 
+// Read the key per request, so that `next build` works without it.
 const getGeminiModel = () => {
+  const apiKey = process.env.GOOGLE_GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error('Missing Google Gemini API key');
+  }
+  const genAI = new GoogleGenerativeAI(apiKey);
   return genAI.getGenerativeModel({ model: MODEL });
 };
 
